@@ -1,5 +1,7 @@
 # Tanger Express
 
+**Jouer : https://tanger-express.vercel.app**
+
 Jeu d'arcade 3D dans le navigateur : livrer des plats en scooter sur la corniche de Tanger avant la fin du chrono.
 
 - Three.js, sans étape de build
