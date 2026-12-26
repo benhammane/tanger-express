@@ -93,7 +93,7 @@ export function facade(low, vraie = false) {
 // extrait d'un GLB une geometrie par materiau, avant = -z
 export function byMaterial(root, filter = () => true) {
   const M = {}; root.traverse(o => { if (!o.isMesh || !filter(o)) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.rotateY(Math.PI); const n = o.material.name || 'x'; (M[n] ||= []).push(g); });
-  for (const k in M) { const p = [], n = []; for (const g of M[k]) { p.push(...g.attributes.position.array); n.push(...g.attributes.normal.array); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); M[k] = g; } return M;
+  for (const k in M) { const p = [], n = []; for (const g of M[k]) { for (const v of g.attributes.position.array) p.push(v); for (const v of g.attributes.normal.array) n.push(v); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); M[k] = g; } return M;
 }
 const V = { chrome: [0xe4e8ea, 1, 0.10], rubber: [0x17171a, 0, 0.85], leather: [0x5a3422, 0, 0.45], dark: [0x1a1b1e, 0, 0.42], boxY: [0xf4b21c, 0, 0.4], boxR: [0xc92a18, 0, 0.35], rim: [0xb9bdc2, 0.9, 0.28], yellow: [0xf6b81a, 0, 0.3], white: [0xf1f1ec, 0, 0.32], orange: [0xff7a12, 0, 0.25], blue: [0x1f5fa8, 0, 0.28], plate: [0xe9e9e2, 0, 0.5], poil: [0xffffff, 0, 0.95], oeil: [0xa8d23a, 0, 0.1], noir: [0x0b0908, 0, 0.3] };
 export function vmat(n) {

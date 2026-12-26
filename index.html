@@ -115,7 +115,7 @@ kbd{font:600 14px Outfit;background:var(--lime);color:#0c2f3a;border-radius:5px;
 #count{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(48px,10.5vw,120px);color:var(--sun);text-shadow:0 8px 0 #8e1f12}
 #pad{position:fixed;inset:0;z-index:3;pointer-events:none}#stick{position:absolute;left:0;top:34%;bottom:0;width:48%;pointer-events:auto;touch-action:none}#stick div{position:absolute;left:calc(34px + var(--sal));bottom:calc(30px + var(--sab));width:140px;height:64px;border-radius:32px;border:3px solid #fff6e080;background:#0c3b4966}#knob{position:absolute;left:41px;top:2px;width:54px;height:54px;border-radius:50%;background:var(--lime);opacity:.9}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;display:grid;place-content:center;font-weight:800;font-size:15px;color:var(--lime);border:3px solid #fff6e080;padding:0}#bTurbo{right:calc(22px + var(--sar));bottom:calc(28px + var(--sab));width:92px;height:92px;background:#2c9c62d0}#bDrift{right:calc(124px + var(--sar));bottom:calc(20px + var(--sab));width:76px;height:76px;background:#0c3b49b0}#bBrake{right:calc(40px + var(--sar));bottom:calc(130px + var(--sab));width:60px;height:60px;background:#8e1f12b0;font-size:13px}
-@media(pointer:coarse){#card{bottom:auto;top:calc(104px + var(--sat));width:min(230px,46vw);grid-template-columns:44px minmax(0,1fr);padding:7px 9px 12px 7px}#food{width:44px;height:44px}#oName{font-size:15px}#oTo{font-size:13px}#gauge{bottom:auto;top:calc(228px + var(--sat));width:92px}#kmhb{display:none}#map{width:42px;height:148px}#tip{bottom:auto;top:46%;max-width:80vw}#right{gap:6px}#gauge{right:calc(12px + var(--sar))}#say{left:calc(16px + var(--sal));top:calc(196px + var(--sat));bottom:auto;padding:6px 12px}#sayTxt{font-size:15px}}
+@media(pointer:coarse){#card{bottom:auto;top:calc(104px + var(--sat));width:min(230px,46vw);grid-template-columns:44px minmax(0,1fr);padding:7px 9px 12px 7px}#food{width:44px;height:44px}#oName{font-size:15px}#oTo{font-size:13px}#gauge{bottom:auto;top:calc(228px + var(--sat));width:92px}#kmhb{display:none}#map{width:42px;height:148px}#tip{bottom:auto;top:31%;max-width:80vw}#right{gap:6px}#gauge{right:calc(12px + var(--sar))}#say{left:calc(16px + var(--sal));top:calc(196px + var(--sat));bottom:auto;padding:6px 12px}#sayTxt{font-size:15px}}
 @media(pointer:coarse) and (max-height:480px){#gauge{top:calc(62px + var(--sat));right:calc(72px + var(--sar))}#dist{bottom:22%}}
 @media(max-width:560px){#etat{font-size:13px;max-width:38vw;margin-top:4px}#top{justify-items:center}#clock{font-size:46px}#score{font-size:22px}#combo{font-size:18px}#pops{top:36%}}
 </style>
@@ -140,7 +140,7 @@ kbd{font:600 14px Outfit;background:var(--lime);color:#0c2f3a;border-radius:5px;
 
 <script>
 addEventListener('unhandledrejection', () => dispatchEvent(new Event('error')));
-addEventListener('error', e => { const t = document.getElementById('loadTxt'); if (t) t.textContent = 'Le jeu n’a pas pu démarrer. Recharge la page, ou essaie un autre navigateur avec la 3D activée.'; }, true);
+addEventListener('error', e => { if (e.target instanceof HTMLLinkElement || e.target instanceof HTMLImageElement) return; const t = document.getElementById('loadTxt'); if (t) t.textContent = 'Le jeu n’a pas pu démarrer. Recharge la page, ou essaie un autre navigateur avec la 3D activée.'; }, true);
 </script>
 <script type="module" src="game.js"></script>
 </body>
