@@ -27,6 +27,14 @@ export class ScenePass extends Pass {
     r.setRenderTarget(this.renderToScreen ? null : wb); this.qc.render(r);
   }
 }
+// version legere : meme image de travail (donc aucun materiau a recompiler), une seule passe finale
+export class Legere {
+  constructor() { this.q = new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: null } }, vertexShader: VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t; void main(){ vec3 k=texture2D(t,vUv).rgb; if(!(dot(k,k)<1e8)) k=vec3(0.); gl_FragColor=vec4(k,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+vec3 c=clamp(gl_FragColor.rgb,0.,1.); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.24); c=mix(c,c*c*(3.-2.*c),.42); vec2 q=vUv-.5; c*=1.-dot(q,q)*.42; gl_FragColor=vec4(c,1.); }` })); }
+  render(r, sp) { r.setRenderTarget(sp.rt); r.clear(); r.render(sp.scene, sp.cam); r.setRenderTarget(null); this.q.material.uniforms.t.value = sp.rt.texture; this.q.render(r); }
+}
 export class GradePass extends Pass {
   constructor(uni) { super(); this.m = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, uNight: uni.uNight, uTime: uni.uTime }, vertexShader: VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t; uniform float uNight,uTime;
       void main(){ vec3 c=texture2D(t,vUv).rgb; vec2 px=1./vec2(textureSize(t,0)); vec3 b=(texture2D(t,vUv+vec2(px.x,0.)).rgb+texture2D(t,vUv-vec2(px.x,0.)).rgb+texture2D(t,vUv+vec2(0.,px.y)).rgb+texture2D(t,vUv-vec2(0.,px.y)).rgb)*.25; c+=(c-b)*.28; c=clamp(c,0.,1.);
