@@ -16,3 +16,9 @@ python3 -m http.server 8000
 ```
 
 Crédits et licences : voir `CREDITS.txt`.
+
+## Modes de jeu
+
+- **Histoire** : chapitre 1, six missions à trois étoiles (`histoire.js`).
+- **Course libre** : quatre ambiances, défis et classement en ligne.
+- **Souvenirs** : vingt objets cachés sur la corniche (`souvenirs.js`).

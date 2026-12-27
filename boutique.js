@@ -10,6 +10,7 @@ export const MOTOS = [
   { id: 'rif', name: 'La Rifaine', glb: 'trail', color: '#2f8f4e', price: 1800, top: 27.5, acc: 18, grip: 7.6, R: 0.325, sable: 1, note: 'Pneus à crampons : elle ne ralentit presque pas sur le sable.' },
   { id: 'nuit', name: 'La Reine du Détroit', glb: 'scooter', color: '#4a2f8f', price: 3000, top: 32, acc: 18, grip: 7.4, R: 0.25, note: 'Le scooter le plus rapide de la corniche.' },
   { id: 'cafe', name: 'La Café Maure', glb: 'cafe', color: '#8c1d18', price: 4500, top: 35, acc: 20, grip: 7.0, R: 0.31, note: 'Chrome, cuir et gros moteur. À ne pas mettre entre toutes les mains.' },
+  { id: 'tresor', name: 'La Tingitane', glb: 'cafe', color: '#d8a22a', price: 0, secret: 1, top: 36, acc: 21, grip: 8.2, R: 0.31, note: 'Une légende, réservée à qui réunit les 20 souvenirs.' },
 ];
 // motifs : 0 uni, 1 bicolore, 2 bandes, 3 damier, 4 degrade, 5 etoile, 6 zellige, 7 nuit etoilee
 export const PEINTURES = [
