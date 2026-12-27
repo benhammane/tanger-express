@@ -26,7 +26,7 @@ export const SOUVENIRS = [
   { id: 'cerfvolant', nom: 'Le cerf-volant', txt: 'Parti un jour de chergui, jamais redescendu.', ou: 'Dans les airs, vers le port, un jour de chergui', p: 12, quand: 'chergui' },
 ];
 
-function modele(id) {
+export function modele(id) {
   const g = new Geo(); g.smooth = 1; const c = rgb, or = c('#e6b23c'), B = (x, y, z, w, h, d, k, e = 0, r = 0) => g.box(x, y, z, w, h, d, c(k), e, r), C = (x, y, z, h, a, b, k, e = 0, n = 18) => g.cone(x, y, z, h, a, b, c(k), e, n), S = (x, y, z, r, k, e = 0, sy = 1) => g.sphere(x, y, z, r, c(k), e, sy, 10);
   const tube = (P, r, k, e = 0) => { for (let i = 0; i < P.length - 1; i++) for (let t = 0; t < 1; t += 0.25) S(P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t, P[i][2] + (P[i + 1][2] - P[i][2]) * t, r, k, e); }, arc = (x, y, r, a, b, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [x + r * Math.cos(t), y + r * Math.sin(t), 0]; });
   const plaque = (pts, d, k, e = 0) => { const q = c(k), n = pts.length; let mx = 0, my = 0; for (const [x, y] of pts) { mx += x / n; my += y / n; } for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; g.tri([mx, my, d], [a[0], a[1], d], [b[0], b[1], d], q, e); g.tri([mx, my, -d], [b[0], b[1], -d], [a[0], a[1], -d], q, e); g.quad([a[0], a[1], -d], [b[0], b[1], -d], [b[0], b[1], d], [a[0], a[1], d], q, e); } };

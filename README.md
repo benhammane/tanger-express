@@ -22,3 +22,4 @@ Crédits et licences : voir `CREDITS.txt`.
 - **Histoire** : chapitre 1, six missions à trois étoiles (`histoire.js`).
 - **Course libre** : quatre ambiances, défis et classement en ligne.
 - **Souvenirs** : vingt objets cachés sur la corniche (`souvenirs.js`).
+- **Mon snack** : stock, prix, cuisine, livraisons et améliorations (`snack.js`). S'ouvre à la fin du chapitre 1, ou avec `#snack` pour tester.

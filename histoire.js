@@ -13,10 +13,10 @@ export const CHAP1 = [
   { id: 'c1m5', nom: 'Le gâteau de la mariée', qui: 'zohra', dep: [-146, 215], or: 42, limite: 90, txt: ['Mon petit, ce gâteau, c’est trois jours de travail.', 'Un choc, un seul, et tu expliques à la mariée. Va doucement, mais va vite.'], fin: 'Pas une fissure ! Mange, mange, tu es tout maigre.', s3: { t: 'Ramasse 8 oranges en route', ok: G => G.stats.orange >= 8 },
     et: [{ k: 'prendre', stand: 4, plat: 6 }, { k: 'livrer', fragile: 1, r: -140, s: 690, n: 'Porte de la médina', dire: 'La mariée attend ! Tout doux avec le gâteau.', tip: ['Un seul choc et c’est perdu. Les sauts sont permis, si tu oses.'] }] },
   { id: 'c1m6', nom: 'Contre Samir', qui: 'samir', dep: [-146, 480], or: 42, limite: 90, txt: ['Tous tes clients, petit, c’étaient les miens.', 'Une commande, deux livreurs. Le premier arrivé garde le quartier.'], fin: 'D’accord, d’accord. Mais ce n’est pas fini, toi et moi.',
-    et: [{ k: 'prendre', stand: 6, plat: 3 }, { k: 'livrer', rival: 42, r: -200.5, s: 75, n: 'Pâtisserie Yasmine', dire: 'Le premier arrivé est payé !', tip: ['Samir prend le boulevard. Coupe par la corniche et garde ton turbo.'] }] },
+    et: [{ k: 'prendre', stand: 6, plat: 3 }, { k: 'livrer', rival: 46, r: -200.5, s: 75, n: 'Pâtisserie Yasmine', dire: 'Le premier arrivé est payé !', tip: ['Samir prend le boulevard. Coupe par la corniche et garde ton turbo.'] }] },
 ];
-export const EPILOGUE = 'Hassan t’attend devant l’échoppe : « Mon dos est fatigué, et toi tu cours partout. Un jour, tu tiendras une affaire comme celle-là. On en reparle bientôt. »';
-export const SUITE = [['2', 'Le quartier', 'Clients réguliers, raccourcis, premières économies'], ['3', 'Soir de match', 'Toute la ville est dehors, et elle a faim'], ['4', 'La revanche de Samir', 'Il a une nouvelle voiture'], ['5', 'Ton snack', 'Le stock, la cuisine, les livreurs : c’est toi le patron']];
+export const EPILOGUE = 'Hassan t’attend devant l’échoppe : « Mon dos est fatigué, et toi tu cours partout. Tiens, prends les clés. À partir de ce soir, le snack est à toi. »';
+export const SUITE = [['2', 'Le quartier', 'Clients réguliers, raccourcis, premières économies'], ['3', 'Soir de match', 'Toute la ville est dehors, et elle a faim'], ['4', 'La revanche de Samir', 'Il a une nouvelle voiture'], ['5', 'Le roi de la corniche', 'Ton snack contre celui de Samir']];
 
 export function portrait(c, id) {
   const S = c.width, x = c.getContext('2d'); x.clearRect(0, 0, S, S); x.save(); x.scale(S / 200, S / 200); x.lineCap = x.lineJoin = 'round';

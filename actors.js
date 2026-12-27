@@ -43,19 +43,20 @@ export function makeTraffic(scene, low) {
 }
 
 export function makePeople(scene, low) {
-  const n = low ? 64 : 150, list = [], cnt = Array(9).fill(1);
+  const n = low ? 64 : 150, list = [], cnt = Array(9).fill(9);
   for (let i = 0; i < n; i++) { const k = i % 9, z = rnd(); let r, s; if (z < 0.55) { r = U(-164, -126); s = U(-60, 700); } else if (z < 0.7) { r = -145 + U(-1, 1); s = U(-385, -60); } else if (z < 0.88) { r = U(-95, -6); s = U(-380, 700); } else { r = U(-203.5, -198.5); s = U(-380, 720); } list.push({ k, i: cnt[k]++, r, s, d: rnd() < 0.5 ? 1 : -1, v: rnd() < 0.75 ? U(0.9, 1.7) : 0, ph: U(0, 12), face: U(0, 6.28), jump: 0, jr: 0, h: 0, said: 0 }); }
   const M = cnt.map((c, k) => { const m = vatMesh(A.vat['p' + k], new THREE.MeshStandardMaterial({ map: A.tex['p' + k], roughness: 0.82, alphaTest: 0.35, side: THREE.DoubleSide }), c); m.castShadow = m.receiveShadow = true; scene.add(m); setInst(m, 0, 0, -60, 0); return m; });
   const N = Array(9).fill(1), anim = (m, i, base, n, ph) => { const a = Math.floor(ph) % n, b = (a + 1) % n; m.anim.setXYZW(i, base + a, base + b, ph % 1, 0); };
-  return { list, client(k, x, y, z, ry, t) { for (let q = 0; q < 9; q++) setInst(M[q], 0, x, q === k ? y : -60, z, ry); if (k >= 0) anim(M[k], 0, 18, 12, t * 5.5); }, update(dt, t, pl, onScare, eye) { N.fill(1);
+  const api = { list, guests: [], zone: null, client(k, x, y, z, ry, t) { for (let q = 0; q < 9; q++) setInst(M[q], 0, x, q === k ? y : -60, z, ry); if (k >= 0) anim(M[k], 0, 18, 12, t * 5.5); }, update(dt, t, pl, onScare, eye) { N.fill(1);
     for (const p of list) { p.said -= dt; const x = wx(p.r, p.s), z = -p.s, dx = x - pl.x, dz = z - pl.z, d2 = dx * dx + dz * dz;
       if (p.jump <= 0 && d2 < 30 && pl.v > 5 && !pl.air) { const f = dx * pl.dx + dz * pl.dz, lat = dx * -pl.dz + dz * pl.dx; if (f > -0.5 && Math.abs(lat) < 2.1) { p.jump = 0.75; p.jr = (lat >= 0 ? 1 : -1); p.jx = -pl.dz * p.jr * 5.2; p.jz = pl.dx * p.jr * 5.2; if (p.said <= 0) { p.said = 4; onScare(p); } } }
       if (p.jump > 0) { p.jump -= dt; p.s -= p.jz * dt; p.r += p.jx * dt; p.r = Math.max(-203.8, Math.min(-3, p.r)); p.h = Math.sin(Math.max(0, p.jump) / 0.75 * 3.1416) * 1.0; } else { p.h = 0; if (d2 > 60 || pl.v < 4) { p.s += p.d * p.v * dt; if (p.s > 715 || p.s < -386) p.d *= -1; for (const c of CUBES) if (Math.abs(p.s - c) < 7 && Math.abs(p.r + 156) < 7) p.r += (p.r > -156 ? 1 : -1) * 3 * dt; } }
-      const ex = x - eye.x, ez = z - eye.z, ed = Math.hypot(ex, ez); if (p.v && p.jump <= 0) p.ph += dt * p.v * 12 / 1.42; if (ed > (low ? 110 : 190) || (ed > 14 && ex * eye.dx + ez * eye.dz < -4)) continue; p.i = N[p.k]++; const mv = p.v && p.jump <= 0; if (mv) { anim(M[p.k], p.i, 0, 12, p.ph); } else if (p.jump > 0) anim(M[p.k], p.i, 0, 12, (p.ph += dt * 26)); else anim(M[p.k], p.i, 12, 6, p.ph + t * 0.55);
+      const ex = x - eye.x, ez = z - eye.z, ed = Math.hypot(ex, ez), Z = api.zone; if (Z && (x - Z.x) ** 2 + (z - Z.z) ** 2 < Z.r * Z.r) { p.s += p.d * p.v * dt * 2; continue; } if (p.v && p.jump <= 0) p.ph += dt * p.v * 12 / 1.42; if (ed > (low ? 110 : 190) || (ed > 14 && ex * eye.dx + ez * eye.dz < -4)) continue; p.i = N[p.k]++; const mv = p.v && p.jump <= 0; if (mv) { anim(M[p.k], p.i, 0, 12, p.ph); } else if (p.jump > 0) anim(M[p.k], p.i, 0, 12, (p.ph += dt * 26)); else anim(M[p.k], p.i, 12, 6, p.ph + t * 0.55);
       setInst(M[p.k], p.i, wx(p.r, p.s), height(p.r) + p.h * 0.7, -p.s, p.jump > 0 ? Math.atan2(-p.jx, -p.jz) : (p.v ? angle(p.s) + (p.d > 0 ? 0 : Math.PI) : p.face), p.k < 5 ? 1 : 0.98); }
+    for (const g of api.guests) { const i = N[g.k]; if (i >= M[g.k].instanceMatrix.count) continue; N[g.k]++; anim(M[g.k], i, g.base, g.n, g.ph); setInst(M[g.k], i, g.x, g.y, g.z, g.ry, g.k < 5 ? 1 : 0.98); }
     M.forEach((m, k) => { m.count = N[k]; m.anim.needsUpdate = true; });
     for (const m of M) m.instanceMatrix.needsUpdate = true;
-  } };
+  } }; return api;
 }
 
 export function makeCats(scene) {
